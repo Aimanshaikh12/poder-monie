@@ -17,6 +17,7 @@ import Rectangle319 from "../assets/Rectangle319.png"
 import Rectangle321 from "../assets/Rectangle321.png"
 import Rectangle312 from "../assets/Rectangle312.png"
 import image from "../assets/image.png"
+import { BsBook } from 'react-icons/bs';
 
 // 1. Wahi Articles Array jo humne BlogPage me use kiya tha (Aap is pure array ko kisi data.js file me bhi rakh sakte hain)
 const articles = [
@@ -280,109 +281,143 @@ const BlogDetails = () => {
 
   return (
     <>
-     <div
-            className="w-full mx-auto flex-col flex items-center justify-center gap-6 bg-cover bg-center h-56 px-6 py-16"
-            style={{ backgroundImage: `url(${hero})` }}
-          >
-            <h1 className="text-4xl font-bold leading-tight">
-              Financial Literacy <span className="text-blue-600">Blog</span>
-            </h1>
-            <p className="text-gray-600 text-base text-center">
-             Stay informed with expert insights, practical tips, and the latest trends in personal finance <br /> and investment strategies for Nigerians.
-             </p>
+    <div
+      className="w-full flex flex-col items-center justify-center text-center gap-5 bg-cover bg-center min-h-280px sm:min-h-320px md:min-h-360px px-4 sm:px-6 py-12"
+      style={{ backgroundImage: `url(${hero})` }}
+    >
+      <BsBook className="text-blue-700 text-4xl md:text-5xl" />
+    
+      <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-black">
+        Financial Literacy <span className="text-blue-600">Blog</span>
+      </h1>
+    
+      <p className="text-gray-700 text-sm sm:text-base md:text-lg max-w-3xl leading-relaxed">
+        Stay informed with expert insights, practical tips, and the latest
+        trends in personal finance and investment strategies for Nigerians.
+      </p>
+    </div>
+    
+    {/* Search Section */}
+    <div className="w-full bg-white shadow-[0_10px_15px_-10px_rgba(0,0,0,0.25)] py-4">
+      <div className="max-w-6xl mx-auto px-4">
+    
+        <div className="w-full sm:w-80 md:w-96">
+          <div className="flex items-center bg-[#F0F0F5] rounded-lg px-4 py-3">
+            <FaSearch className="text-[#464444] text-sm" />
+    
+            <input
+              type="text"
+              placeholder="Search articles..."
+              className="ml-3 w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-[#464444]"
+            />
           </div>
-       <div className="w-full bg-white h-14 flex items-center relative shadow-[0_10px_15px_-10px_rgba(0,0,0,0.35)]">
-          {/* Search Input */}
-          <div className="ml-55 w-64">
-            <div className="flex items-center bg-[#F0F0F5] rounded-md px-3 py-2 ">
-              <FaSearch className="w-4 h-4 text-[#464444]" />
-              <input
-                type="text"
-                placeholder="Search articles..."
-                className="ml-2 w-full bg-transparent outline-none text-sm text-gray-600 placeholder:text-[#464444]"
-              />
-            </div>
-          </div>
+        </div>
+    
+      </div>
     
           </div>
-    <div className="bg-white min-h-screen">
-      {/* Header Section */}
-      <section className="border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-6 py-10">
-          
-          {/* Back Button */}
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-gray-700 hover:text-blue-600 transition"
-          >
-            <FaArrowLeft className="text-sm" />
-            <span className="text-[16px] font-medium">Back to Blog</span>
-          </Link>
+  <div className="bg-white min-h-screen">
+  {/* Header Section */}
+  <section className="border-b border-gray-200">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
-          {/* Category + Date + Read Time */}
-          <div className="flex flex-wrap items-center gap-6 mt-8">
-            <span className={`${article.categoryColor} text-xs font-medium px-3 py-1 rounded-full`}>
-              {article.category}
-            </span>
+      {/* Back Button */}
+      <Link
+        to="/blog"
+        className="inline-flex items-center gap-2 text-gray-700 hover:text-blue-600 transition"
+      >
+        <FaArrowLeft className="text-sm" />
+        <span className="text-sm sm:text-base font-medium">
+          Back to Blog
+        </span>
+      </Link>
 
-            <div className="flex items-center gap-2 text-gray-500 text-sm">
-              <FiCalendar />
-              <span>{article.date}</span>
-            </div>
+      {/* Category + Date + Read Time */}
+      <div className="flex flex-wrap items-center gap-3 sm:gap-6 mt-6 sm:mt-8">
+        <span
+          className={`${article.categoryColor} text-xs font-medium px-3 py-1 rounded-full`}
+        >
+          {article.category}
+        </span>
 
-            <div className="flex items-center gap-2 text-gray-500 text-sm">
-              <FiClock />
-              <span>{article.readTime}</span>
-            </div>
-          </div>
-
-          {/* Dynamic Title */}
-          <h2 className="mt-8 text-4xl  font-semibold text-gray-900  max-w-6xl">
-            {article.title}
-          </h2>
-
-          {/* Dynamic Description */}
-          <p className="mt-5 text-[24px] text-gray-600 max-w-4xl leading-8">
-            {article.description}
-          </p>
-
-          {/* Author info + Share Icons */}
-          <div className="mt-12 flex flex-col lg:flex-row justify-between lg:items-center gap-8">
-            {/* Author */}
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-blue-600 flex items-center justify-center">
-                <FaUserCircle className="text-white text-3xl" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-gray-900">
-                  {article.author}
-                </h3>
-                <p className="text-gray-500 text-sm max-w-lg leading-6">
-                  {article.authorBio || "No bio available."}
-                </p>
-              </div>
-            </div>
-
-            {/* Share Icons */}
-            <div className="flex items-center gap-4">
-              <span className="text-gray-500 text-sm">Share:</span>
-              <a href="#" className="w-9 h-9 rounded-full flex items-center justify-center">
-                <FaFacebookF className="text-blue-500" size={14} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full flex items-center justify-center">
-                <FaTwitter className="text-blue-500" size={14} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full  flex items-center justify-center">
-                <FaLinkedinIn className="text-blue-500" size={14} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full   flex items-center justify-center ">
-                <FaShareAlt className="text-blue-500" size={14} />
-              </a>
-            </div>
-          </div>
-
+        <div className="flex items-center gap-2 text-gray-500 text-sm">
+          <FiCalendar />
+          <span>{article.date}</span>
         </div>
-      </section>
+
+        <div className="flex items-center gap-2 text-gray-500 text-sm">
+          <FiClock />
+          <span>{article.readTime}</span>
+        </div>
+      </div>
+
+      {/* Title */}
+      <h2 className="mt-6 sm:mt-8 text-3xl sm:text-4xl lg:text-5xl font-semibold text-gray-900 leading-tight max-w-6xl">
+        {article.title}
+      </h2>
+
+      {/* Description */}
+      <p className="mt-5 text-base sm:text-lg lg:text-2xl text-gray-600 max-w-4xl leading-7 sm:leading-8">
+        {article.description}
+      </p>
+
+      {/* Author + Share */}
+      <div className="mt-10 sm:mt-12 flex flex-col lg:flex-row justify-between lg:items-center gap-8">
+
+        {/* Author */}
+        <div className="flex items-start sm:items-center gap-4">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600 flex items-center justify-center shrink-0">
+            <FaUserCircle className="text-white text-2xl sm:text-3xl" />
+          </div>
+
+          <div>
+            <h3 className="text-lg sm:text-xl font-semibold text-gray-900">
+              {article.author}
+            </h3>
+
+            <p className="text-gray-500 text-sm leading-6 max-w-lg">
+              {article.authorBio || "No bio available."}
+            </p>
+          </div>
+        </div>
+
+        {/* Share Icons */}
+        <div className="flex items-center flex-wrap gap-3 sm:gap-4">
+          <span className="text-gray-500 text-sm">Share:</span>
+
+          <a
+            href="#"
+            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition"
+          >
+            <FaFacebookF className="text-blue-500" size={14} />
+          </a>
+
+          <a
+            href="#"
+            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition"
+          >
+            <FaTwitter className="text-blue-500" size={14} />
+          </a>
+
+          <a
+            href="#"
+            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition"
+          >
+            <FaLinkedinIn className="text-blue-500" size={14} />
+          </a>
+
+          <a
+            href="#"
+            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition"
+          >
+            <FaShareAlt className="text-blue-500" size={14} />
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
 
       {/* Hero Image */}
       <section className="py-10">
@@ -396,36 +431,38 @@ const BlogDetails = () => {
       </section>
 
       {/* Dynamic Content Sections Rendering */}
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        {article.sections && article.sections.map((section, index) => (
-          <div key={index} className="mb-10">
-            {/* Agar heading mojood hai */}
-            {section.heading && (
-              <h3 className="text-[36px] font-semibold text-black mt-6 mb-6">
-                {section.heading}
-              </h3>
-            )}
+     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+  {article.sections &&
+    article.sections.map((section, index) => (
+      <div key={index} className="mb-8 sm:mb-10">
+        
+        {/* Heading */}
+        {section.heading && (
+          <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-semibold text-black mt-6 mb-4 sm:mb-6 leading-tight">
+            {section.heading}
+          </h3>
+        )}
 
-            {/* Agar type Paragraph hai */}
-            {section.type === "paragraph" && (
-              <p className="text-[#2C2C2C] leading-9 text-[18px]">
-                {section.text}
-              </p>
-            )}
+        {/* Paragraph */}
+        {section.type === "paragraph" && (
+          <p className="text-base sm:text-lg lg:text-[18px] text-[#2C2C2C] leading-7 sm:leading-8 lg:leading-9">
+            {section.text}
+          </p>
+        )}
 
-            {/* Agar type List hai */}
-            {section.type === "list" && (
-              <ul className="list-disc pl-8 space-y-4 text-black text-[18px]">
-                {section.items.map((item, i) => (
-                  <li key={i}>
-                    <strong>{item.label}:</strong> {item.desc}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
+        {/* List */}
+        {section.type === "list" && (
+          <ul className="list-disc pl-5 sm:pl-8 space-y-3 sm:space-y-4 text-black text-base sm:text-lg lg:text-[18px] leading-7 sm:leading-8">
+            {section.items.map((item, i) => (
+              <li key={i}>
+                <strong>{item.label}:</strong> {item.desc}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+    ))}
+</div>
 
     </div>
     </>
